@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#080a18" />
+  <title>NEON//RUSH — Repulsor Run</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <div class="vignette"></div>
+  <div class="grain"></div>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">N</span><span>NEON<span class="slash">//</span>RUSH</span></div>
+    <div class="run-meta"><span class="live-dot"></span><span>SECTOR 07</span><i></i><span id="time">00:00</span></div>
+    <button class="sound-btn" id="soundBtn" aria-label="Toggle sound">♫</button>
+  </header>
+  <div class="hud" id="hud">
+    <div class="hud-left"><div class="hud-label">DISTANCE</div><div class="distance"><span id="distance">000</span><small>m</small></div><div class="progress-track"><div id="progress"></div></div><div class="hud-sub"><span>CHECKPOINT</span><b id="checkpoint">01 / 08</b></div></div>
+    <div class="crosshair"><span></span><i></i><span></span></div>
+    <div class="hud-right"><div class="velocity-label">VELOCITY</div><div class="velocity"><span id="speed">0</span><small>KM/H</small></div><div class="charge-row"><span>REPULSOR</span><div class="charge"><i id="charge"></i></div></div></div>
+  </div>
+  <div class="center-message" id="message"></div>
+  <div class="mobile-controls" id="mobileControls">
+    <div class="stick-zone" id="stickZone"><div class="stick-ring"><div class="stick-knob" id="stickKnob"></div></div><span>MOVE</span></div>
+    <div class="look-hint">SWIPE TO LOOK</div>
+    <div class="action-buttons"><button class="action fire" id="fireBtn"><span class="button-icon">✦</span><b>FIRE</b></button><div class="action-pair"><button class="action dash" id="dashBtn"><span class="button-icon">»</span><b>DASH</b></button><button class="action jump" id="jumpBtn"><span class="button-icon">↑</span><b>JUMP</b></button></div></div>
+  </div>
+  <section class="start-screen" id="startScreen">
+    <div class="start-card">
+      <div class="eyebrow"><span>FIRST-PERSON PARKOUR</span><i></i><span>01 — 08</span></div>
+      <h1>NEON<span>//</span><br>RUSH<span class="title-dot">.</span></h1>
+      <p class="intro">RUN THE EDGE OF TOMORROW.</p>
+      <p class="description">Leap across a city above the clouds. Chain your jumps, thread the gaps, and blast your way to the finish.</p>
+      <button class="start-button" id="startBtn"><span>DROP IN</span><b>↗</b></button>
+      <div class="controls-copy"><span><kbd>W A S D</kbd> MOVE</span><span><kbd>SPACE</kbd> JUMP</span><span><kbd>SHIFT</kbd> DASH</span><span><kbd>CLICK</kbd> REPULSOR</span></div>
+      <div class="start-foot"><span>TOUCH CONTROLS READY</span><span>◆ 3D / 60 FPS</span></div>
+    </div>
+    <div class="corner-tag">A SKYLINE RUNNER<br><b>BUILT FOR THE BOLD</b></div>
+  </section>
+  <section class="finish-screen hidden" id="finishScreen"><div class="finish-card"><div class="eyebrow">SECTOR CLEARED</div><h2>YOU<br>FLY<span>.</span></h2><p id="finishStats">RUN COMPLETE</p><button id="againBtn" class="start-button"><span>RUN IT BACK</span><b>↻</b></button></div></section>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
